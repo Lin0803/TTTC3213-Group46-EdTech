@@ -10,7 +10,7 @@ except Exception:
     st.stop()
 a=a.sort_values('conflicts',ascending=False)
 for col,k in zip(st.columns(4),['enrolments','conflicts','missing_registration','unknown_imd']):
-    col.metric(k.replace('_',' ').title(),f'{a[k].sum():,}')
+    col.metric(k.replace('_',' ').title(),f'{int(a[k].sum()):,}')
 st.write('Review withdrawal mismatches first. Keep unknown values separate. Flags can overlap.')
 st.bar_chart(a.set_index('course')[['conflicts','missing_registration']],stack=False)
 st.dataframe(a,hide_index=True)
