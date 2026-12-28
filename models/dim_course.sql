@@ -1,0 +1,1 @@
+select distinct course,code_module,code_presentation from silver.enrol

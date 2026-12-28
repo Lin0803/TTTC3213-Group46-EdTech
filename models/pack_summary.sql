@@ -1,0 +1,1 @@
+select count(*) as records,count(distinct token) as distinct_tokens from silver.pack

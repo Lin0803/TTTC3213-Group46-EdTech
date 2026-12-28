@@ -1,0 +1,1 @@
+select 1 where (select count(*) from {{ ref('fact_enrol') }}) <> (select count(*) from silver.enrol) or (select count(*) from {{ ref('topics') }}) <> (select count(*) from silver.papers where embedding is not null)

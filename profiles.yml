@@ -1,0 +1,12 @@
+edtech:
+  target: local
+  outputs:
+    local:
+      type: postgres
+      host: db
+      port: 5432
+      user: postgres
+      password: "{{ env_var('PW') }}"
+      dbname: postgres
+      schema: gold
+      threads: 1

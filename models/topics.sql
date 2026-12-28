@@ -1,0 +1,1 @@
+select doi,title,topic,score from silver.papers

@@ -1,0 +1,1 @@
+select learner||':'||course as enrol_id,learner,course,final_result,studied_credits,missing_imd,missing_reg,conflict,heavy from silver.enrol

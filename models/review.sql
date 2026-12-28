@@ -1,0 +1,1 @@
+select course,count(*) as enrolments,sum(conflict) as conflicts,sum(missing_reg) as missing_registration,sum(missing_imd) as unknown_imd,sum(heavy) as high_load from {{ ref('fact_enrol') }} group by course

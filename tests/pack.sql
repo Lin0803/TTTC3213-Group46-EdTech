@@ -1,0 +1,1 @@
+select * from {{ ref('pack_summary') }} where records<>distinct_tokens

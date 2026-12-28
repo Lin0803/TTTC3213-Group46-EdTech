@@ -1,0 +1,28 @@
+version: 2
+models:
+  - name: fact_enrol
+    columns:
+      - name: enrol_id
+        tests: [unique, not_null]
+      - name: learner
+        tests:
+          - not_null
+          - relationships: {to: "ref('dim_student')", field: learner}
+      - name: course
+        tests:
+          - not_null
+          - relationships: {to: "ref('dim_course')", field: course}
+      - name: final_result
+        tests:
+          - relationships: {to: "ref('dim_result')", field: final_result}
+          - accepted_values: {values: [Pass, Fail, Withdrawn, Distinction]}
+  - name: dim_course
+    columns:
+      - name: course
+        tests: [unique, not_null]
+  - name: topics
+    columns:
+      - name: doi
+        tests: [unique, not_null]
+      - name: topic
+        tests: [not_null]

@@ -1,0 +1,11 @@
+name: check
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m compileall -q dags *.py
+      - run: PW=test VIEW=test SALT=test docker compose config -q
+      - run: pip install dbt-postgres==1.9.0 dbt-core==1.9.4
+      - run: PW=test dbt parse --profiles-dir .

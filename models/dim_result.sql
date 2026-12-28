@@ -1,0 +1,1 @@
+select distinct final_result from silver.enrol

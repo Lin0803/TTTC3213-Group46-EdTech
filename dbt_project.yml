@@ -1,0 +1,7 @@
+name: edtech
+version: '1.0'
+config-version: 2
+profile: edtech
+models:
+  edtech:
+    +materialized: table
