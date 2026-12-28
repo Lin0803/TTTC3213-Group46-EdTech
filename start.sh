@@ -7,4 +7,5 @@ fi
 mkdir -p evidence private
 chmod 700 private evidence
 docker compose build airflow
+docker compose run --rm --no-deps --user 0:0 --entrypoint chown airflow "$(id -u):0" /opt/airflow/state
 docker compose up -d
