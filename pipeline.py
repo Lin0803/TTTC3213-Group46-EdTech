@@ -33,7 +33,7 @@ def token(v):
     return hmac.new(os.environ['SALT'].encode(),str(v).encode(),'sha256').hexdigest()
 def prepare(profile):
     z=zipfile.ZipFile(io.BytesIO(raw('oulad.zip')))
-    def read(name): return pd.read_csv(z.open(next(n for n in z.namelist() if Path(n).name==name)))
+    def read(name): return pd.read_csv(z.open(next(n for n in z.namelist() if Path(n).name==name)),na_values=["?"])
     i,r=read('studentInfo.csv'),read('studentRegistration.csv')
     t=pd.DataFrame(json.loads(raw('teachers.json')))
     p=pd.DataFrame(json.loads(raw('papers.json'))['message']['items'])
