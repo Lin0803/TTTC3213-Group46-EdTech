@@ -1,6 +1,9 @@
 # Group 46 | TTTC3213 | EdTech
 Use a private group repository. Copy the contents including .github and .gitignore to its root. Keep ports private. Each member must review, adapt and commit their own work. Invite the lecturer and tutor. Confirm the change from MOE statements to Crossref titles with the lecturer. No invented data.
-
+## Project Contributions
+This project is developed by Group 46 for the TTTC3213 EdTech course.
+The system focuses on educational technology and provides
+data management and visualization functionalities.
 ## Fresh Codespace
 1. Code > Codespaces > create on main. Choose a Linux machine with Docker Compose v2, preferably 4 cores and 16 GB RAM. Check docker info and docker compose version. Allow outbound downloads from Docker Hub, PyPI, PyTorch, Hugging Face, UCI, data.gov.my and Crossref.
 2. Run `bash start.sh`. The first image build and model download may take several minutes. Never commit .env or private/. Use `docker compose ps` and `docker compose logs --tail 40 airflow`. Get the local admin password with `docker compose exec airflow cat /opt/airflow/state/standalone_admin_password.txt` once ready. Keep credentials out of recordings.
