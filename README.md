@@ -1,9 +1,6 @@
 # Group 46 | TTTC3213 | EdTech
 Use a private group repository. Copy the contents including .github and .gitignore to its root. Keep ports private. Each member must review, adapt and commit their own work. Invite the lecturer and tutor. Confirm the change from MOE statements to Crossref titles with the lecturer. No invented data.
-## Project Contributions
-This project is developed by Group 46 for the TTTC3213 EdTech course.
-The system focuses on educational technology and provides
-data management and visualization functionalities.
+
 ## Fresh Codespace
 1. Code > Codespaces > create on main. Choose a Linux machine with Docker Compose v2, preferably 4 cores and 16 GB RAM. Check docker info and docker compose version. Allow outbound downloads from Docker Hub, PyPI, PyTorch, Hugging Face, UCI, data.gov.my and Crossref.
 2. Run `bash start.sh`. The first image build and model download may take several minutes. Never commit .env or private/. Use `docker compose ps` and `docker compose logs --tail 40 airflow`. Get the local admin password with `docker compose exec airflow cat /opt/airflow/state/standalone_admin_password.txt` once ready. Keep credentials out of recordings.
@@ -16,3 +13,10 @@ data management and visualization functionalities.
 OULAD by Kuzilek, Hlosta and Zdrahal, doi:10.24432/C5KK69 (CC BY 4.0), Malaysian MOE via data.gov.my/data-catalogue/teachers_district (CC BY 4.0), Crossref bibliographic facts only (crossref.org/documentation/retrieve-metadata/). Transformations in pipeline.py. Reference design follows TTTC3213 labs. MiniLM model card https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2 . See report for limitations. No credentials or raw rows in Git. Restrict Airflow to operators. Remove volumes and private local files after marking per tutor policy.
 ## Recording and assessment
 Record a fresh Codespace creation, README commands, running containers, DAG, SQL and dashboard in at most 5 minutes. Trim waiting time transparently if allowed. Prepare a separate short demo backup. Every member answers a question and submits the confidential peer form individually. Submit TTTC3213_Group46_Report.pdf on UKMFolio by end W13.
+## Project Development and Validation
+
+The Group 46 EdTech Data Platform integrates automated data engineering, AI-powered text classification and interactive data visualization into a unified workflow. The project uses Apache Airflow to orchestrate six sequential tasks, from raw data collection and cleaning to AI enrichment, dbt model generation and database permission checks.
+
+The platform processes OULAD enrolment records, Malaysian Ministry of Education teacher statistics and Crossref research metadata. MiniLM embeddings support research topic classification, while PostgreSQL and pgvector store structured data and text representations. A Streamlit dashboard presents enrolment statistics, data quality issues and relevant research for further review.
+
+The team validates the pipeline through automated tests, SQL reconciliation, human evaluation and database access checks. All results are reviewed before being used for reporting. The system is designed to improve data reliability, transparency and accessibility for educational decision-making.
